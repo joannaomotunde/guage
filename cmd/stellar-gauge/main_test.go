@@ -164,6 +164,24 @@ func TestStringListSetBoundaryAndRepresentative(t *testing.T) {
 	}
 }
 
+func TestStringListLenBoundaryAndRepresentative(t *testing.T) {
+	cases := []struct {
+		name  string
+		input stringList
+		want  int
+	}{
+		{name: "empty", input: nil, want: 0},
+		{name: "multiple values", input: stringList{"one", "two"}, want: 2},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.input.Len(); got != tc.want {
+				t.Fatalf("Len() = %d, want %d", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestRunCLIBoundary(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	code := runCLI(nil, &stdout, &stderr, deps{})
