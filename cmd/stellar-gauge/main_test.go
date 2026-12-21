@@ -124,6 +124,24 @@ func testReportErrorBoundary(t *testing.T) {
 	}
 }
 
+func TestStringListStringBoundaryAndRepresentative(t *testing.T) {
+	cases := []struct {
+		name  string
+		input stringList
+		want  string
+	}{
+		{name: "empty", input: nil, want: ""},
+		{name: "multiple values", input: stringList{"one", "two"}, want: "one,two"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.input.String(); got != tc.want {
+				t.Fatalf("String() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestRunCLIBoundary(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	code := runCLI(nil, &stdout, &stderr, deps{})
