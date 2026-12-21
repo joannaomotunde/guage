@@ -236,6 +236,7 @@ backlog() {
     '7.148	type: test	area: model	test(main): pin validFormat boundary behaviour' \
     '7.149	type: test	area: model	test(main): pin reportError boundary behaviour' \
     '7.150	type: test	area: model	test(main): pin String boundary behaviour at cmd/stellar-gauge/main.go:138' \
+    '7.151	type: test	area: model	test(main): pin Set boundary behaviour at cmd/stellar-gauge/main.go:140' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
