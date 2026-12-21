@@ -182,6 +182,24 @@ func TestStringListLenBoundaryAndRepresentative(t *testing.T) {
 	}
 }
 
+func TestNewFlagSetBoundaryAndRepresentative(t *testing.T) {
+	var boundaryOutput bytes.Buffer
+	if got := newFlagSet("", &boundaryOutput, ""); got == nil {
+		t.Fatal("newFlagSet with empty inputs returned nil")
+	}
+
+	var stderr bytes.Buffer
+	fs := newFlagSet("gauge", &stderr, "usage: gauge [options]")
+	fs.String("config", "gauge.toml", "policy file")
+	fs.Usage()
+	if !strings.HasPrefix(stderr.String(), "usage: gauge [options]\n") {
+		t.Fatalf("Usage() output = %q, want usage line first", stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "-config") {
+		t.Fatalf("Usage() output = %q, want registered flag", stderr.String())
+	}
+}
+
 func TestRunCLIBoundary(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	code := runCLI(nil, &stdout, &stderr, deps{})

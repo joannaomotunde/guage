@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-21T05:36Z
+Last updated: 2026-12-21T05:37Z
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 147 | 151 | 97% |
+| 7 (backlog) | Backlog | 148 | 152 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -379,6 +379,7 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.150** test(main): pin `stringList.String` boundary behaviour at `cmd/stellar-gauge/main.go:138` (issue #318). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list returns an empty string and a two-value list joins with a comma, failing on behaviour change. (done 2026-12-21; issue #318)
 - [x] **7.151** test(main): pin `stringList.Set` boundary behaviour at `cmd/stellar-gauge/main.go:140` (issue #319). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty and representative values are appended and return no error, failing on behaviour change. (done 2026-12-21; issue #319)
 - [x] **7.152** test(main): pin `stringList.Len` boundary behaviour at `cmd/stellar-gauge/main.go:145` (issue #320). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list has length 0 and a two-value list has length 2, failing on behaviour change. (done 2026-12-21; issue #320)
+- [x] **7.153** test(main): pin `newFlagSet` boundary behaviour at `cmd/stellar-gauge/main.go:147` (issue #321). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty inputs still return a non-nil flag set and representative inputs print the usage line and registered flag, failing on behaviour change. (done 2026-12-21; issue #321)
 
 ## 6. Dependency map (critical path)
 
@@ -430,6 +431,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-21 | Task 7.153 (closing #321): added a focused test for `newFlagSet` with empty inputs and representative usage output including a registered flag. No production code changed; the generator gained the matching backlog row. | 7.153 |
 | 2026-12-21 | Task 7.152 (closing #320): added a focused test for `stringList.Len` with an empty and a two-value list. No production code changed; the generator gained the matching backlog row. | 7.152 |
 | 2026-12-21 | Task 7.151 (closing #319): added a focused test for `stringList.Set` with an empty value and a representative value, checking both the nil error and appended item. No production code changed; the generator gained the matching backlog row. | 7.151 |
 | 2026-12-21 | Task 7.150 (closing #318): added a focused test for `stringList.String` with an empty list and a representative two-value list. No production code changed; the generator gained the matching backlog row. | 7.150 |
