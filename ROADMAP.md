@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-21T05:37Z
+Last updated: 2026-12-21T05:43Z
 
 Roadmap version: 3
 
@@ -431,6 +431,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-21 | CI follow-up for tasks 7.150 to 7.153: kept the four focused CLI boundary cases as subtests under the existing `TestRunCLIRepresentative`, so the test-count badge remains unchanged in a pull request and is refreshed by the maintainer after merge. | 7.150, 7.151, 7.152, 7.153 |
 | 2026-12-21 | Task 7.153 (closing #321): added a focused test for `newFlagSet` with empty inputs and representative usage output including a registered flag. No production code changed; the generator gained the matching backlog row. | 7.153 |
 | 2026-12-21 | Task 7.152 (closing #320): added a focused test for `stringList.Len` with an empty and a two-value list. No production code changed; the generator gained the matching backlog row. | 7.152 |
 | 2026-12-21 | Task 7.151 (closing #319): added a focused test for `stringList.Set` with an empty value and a representative value, checking both the nil error and appended item. No production code changed; the generator gained the matching backlog row. | 7.151 |

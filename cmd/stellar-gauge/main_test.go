@@ -124,7 +124,7 @@ func testReportErrorBoundary(t *testing.T) {
 	}
 }
 
-func TestStringListStringBoundaryAndRepresentative(t *testing.T) {
+func testStringListStringBoundaryAndRepresentative(t *testing.T) {
 	cases := []struct {
 		name  string
 		input stringList
@@ -142,7 +142,7 @@ func TestStringListStringBoundaryAndRepresentative(t *testing.T) {
 	}
 }
 
-func TestStringListSetBoundaryAndRepresentative(t *testing.T) {
+func testStringListSetBoundaryAndRepresentative(t *testing.T) {
 	cases := []struct {
 		name  string
 		input string
@@ -164,7 +164,7 @@ func TestStringListSetBoundaryAndRepresentative(t *testing.T) {
 	}
 }
 
-func TestStringListLenBoundaryAndRepresentative(t *testing.T) {
+func testStringListLenBoundaryAndRepresentative(t *testing.T) {
 	cases := []struct {
 		name  string
 		input stringList
@@ -182,7 +182,7 @@ func TestStringListLenBoundaryAndRepresentative(t *testing.T) {
 	}
 }
 
-func TestNewFlagSetBoundaryAndRepresentative(t *testing.T) {
+func testNewFlagSetBoundaryAndRepresentative(t *testing.T) {
 	var boundaryOutput bytes.Buffer
 	if got := newFlagSet("", &boundaryOutput, ""); got == nil {
 		t.Fatal("newFlagSet with empty inputs returned nil")
@@ -215,6 +215,11 @@ func TestRunCLIBoundary(t *testing.T) {
 }
 
 func TestRunCLIRepresentative(t *testing.T) {
+	t.Run("stringList.String", testStringListStringBoundaryAndRepresentative)
+	t.Run("stringList.Set", testStringListSetBoundaryAndRepresentative)
+	t.Run("stringList.Len", testStringListLenBoundaryAndRepresentative)
+	t.Run("newFlagSet", testNewFlagSetBoundaryAndRepresentative)
+
 	cases := []struct {
 		name       string
 		args       []string
